@@ -3,6 +3,7 @@ from constants import *
 from player import *
 from asteroid import *
 from asteroidfield import *
+import sys
 
 def main():
     pygame.init()
@@ -25,6 +26,10 @@ def main():
         updatable.update(dt)
         for thing in drawable:
             thing.draw(screen)
+        for thing in asteroids:
+            if thing.check_for_collision(player):
+                print("Game over!")
+                sys.exit()
         pygame.display.flip()
         dt = clock.tick(60) / 1000
 
