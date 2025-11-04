@@ -35,7 +35,7 @@ def main():
                 sys.exit()
             for bullet in shots:
                 if thing.check_for_collision(bullet):
-                    thing.kill()
+                    thing.split()
                     bullet.kill()
         pygame.display.flip()
         dt = clock.tick(60) / 1000
